@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Modal from 'react-modal'
 import type { User } from '../helpers/types'
 import { Http } from '../helpers/api'
+import { TrashIcon } from './Icons'
 
 type Props = {
     user: User
@@ -29,31 +30,24 @@ export const DeleteUser: React.FC<Props> = ({ user, onClose, onRefetch }) => {
         <Modal
             isOpen={true}
             onRequestClose={onClose}
-            contentLabel="Delete user"
-            overlayClassName="fixed inset-0 z-50 flex items-center justify-center bg-gray-950/80 p-4 backdrop-blur-sm"
-            className="relative w-full max-w-md rounded-2xl border border-pink-500/30 bg-linear-to-br from-indigo-950 via-gray-900 to-pink-950 p-8 text-white shadow-2xl shadow-indigo-950 outline-none"
+            // aria-modal already isolates the dialog; ariaHideApp leaves the page hidden under StrictMode
+            ariaHideApp={false}
+            role="alertdialog"
+            aria={{ labelledby: "delete-user-title", describedby: "delete-user-text" }}
+            overlayClassName="dialog-overlay"
+            className="dialog max-w-md"
         >
-            <h1 className="text-2xl font-semibold tracking-tight text-white">Delete User</h1>
-            <p className="mt-2 text-sm text-gray-400">
-                Are you sure you want to delete <span className="font-medium text-white">{user.name} {user.surname}</span>?
+            <span className="flex size-11 items-center justify-center rounded-full bg-danger-soft text-danger">
+                <TrashIcon className="size-5" />
+            </span>
+            <h2 id="delete-user-title" className="mt-4 text-lg font-semibold tracking-tight">Delete user?</h2>
+            <p id="delete-user-text" className="mt-1.5 text-sm text-muted wrap-anywhere">
+                <span className="font-medium text-ink">{user.name} {user.surname}</span> will be permanently removed. This can't be undone.
             </p>
-            {error && <p className="mt-4 text-red-400">{error}</p>}
-            <div className="mt-8 flex justify-end gap-3">
-                <button
-                    type="button"
-                    onClick={onClose}
-                    className="cursor-pointer rounded-lg bg-gray-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-400 active:scale-95"
-                >
-                    Cancel
-                </button>
-                <button
-                    type="button"
-                    onClick={handleDelete}
-                    disabled={loading}
-                    className="cursor-pointer rounded-lg bg-pink-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-pink-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-400 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                    Delete
-                </button>
+            {error && <p role="alert" className="mt-4 rounded-lg bg-danger-soft px-3.5 py-2.5 text-sm text-danger-dark">{error}</p>}
+            <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                <button type="button" onClick={onClose} className="btn btn-secondary">Cancel</button>
+                <button type="button" onClick={handleDelete} disabled={loading} className="btn btn-danger">Delete user</button>
             </div>
         </Modal>
     )

@@ -1,6 +1,7 @@
 import { useForm, type SubmitHandler } from "react-hook-form"
 import type { User } from "../helpers/types"
 import { Http } from "../helpers/api"
+import { Field } from "./Field"
 
 type UserForm = Omit<User, 'id'>
 type Props = {
@@ -19,42 +20,37 @@ export const AddUser:React.FC<Props> = ({onRefetch}) => {
             })
     }
     return (
-        <div className="w-full max-w-md self-start rounded-2xl border border-gray-700 border-t-4 border-t-indigo-500 bg-gray-800 p-8 shadow-xl shadow-black/30">
-            <h2 className="mb-6 text-2xl font-semibold tracking-tight text-white">Add User</h2>
-            <form onSubmit={handleSubmit(handleRequest)} className="space-y-5">
-                {errors.name && <p className="text-red-400">{errors.name.message}</p>}
-                {errors.surname && <p className="text-red-400">{errors.surname.message}</p>}
-                {errors.salary && <p className="text-red-400">{errors.salary.message}</p>}
-                <div className="group">
-                    <label className="mb-2 block text-sm font-medium capitalize text-gray-400 transition-colors group-focus-within:text-pink-400">name</label>
-                    <input
-                        {...register("name", { required: "please fill your name" })}
-                        className="w-full rounded-lg border border-gray-600 bg-gray-900 px-4 py-2.5 text-white outline-none transition hover:border-gray-500 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/40"
-                    />
-                </div>
-                <div className="group">
-                    <label className="mb-2 block text-sm font-medium capitalize text-gray-400 transition-colors group-focus-within:text-pink-400">surname</label>
-                    <input
-                        {...register("surname", { required: "please fill your surname" })}
-                        className="w-full rounded-lg border border-gray-600 bg-gray-900 px-4 py-2.5 text-white outline-none transition hover:border-gray-500 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/40"
-                    />
-                </div>
-                <div className="group">
-                    <label className="mb-2 block text-sm font-medium capitalize text-gray-400 transition-colors group-focus-within:text-pink-400">salary</label>
-                    <input
-                        {...register("salary", {
-                            required: "please fill your salary",
-                            pattern: { value: /^[0-9]+$/, message: "salary must be a number" },
-                            min: { value: 60000, message: "Salary must be at least 60.000 AMD" },
-                            setValueAs: (v) => /^[0-9]+$/.test(v) ? Number(v) : v
-                        })}
-                        className="w-full rounded-lg border border-gray-600 bg-gray-900 px-4 py-2.5 text-white outline-none transition hover:border-gray-500 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/40"
-                    />
-                </div>
-                <div className="pt-2">
-                    <button className="w-full cursor-pointer rounded-lg bg-pink-600 px-4 py-2.5 font-semibold capitalize text-white transition hover:bg-pink-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 active:scale-[0.98]">save</button>
-                </div>
+        <section id="add-user" aria-labelledby="add-user-title" className="card scroll-mt-6 p-5 sm:p-6 lg:sticky lg:top-6">
+            <h2 id="add-user-title" className="text-base font-semibold">Add user</h2>
+            <p className="mt-1 text-sm text-muted">New users appear in the list right away.</p>
+            <form onSubmit={handleSubmit(handleRequest)} noValidate className="mt-6 space-y-4">
+                <Field
+                    {...register("name", { required: "please fill your name" })}
+                    id="add-name"
+                    label="Name"
+                    error={errors.name?.message}
+                />
+                <Field
+                    {...register("surname", { required: "please fill your surname" })}
+                    id="add-surname"
+                    label="Surname"
+                    error={errors.surname?.message}
+                />
+                <Field
+                    {...register("salary", {
+                        required: "please fill your salary",
+                        pattern: { value: /^[0-9]+$/, message: "salary must be a number" },
+                        min: { value: 60000, message: "Salary must be at least 60.000 AMD" },
+                        setValueAs: (v) => /^[0-9]+$/.test(v) ? Number(v) : v
+                    })}
+                    id="add-salary"
+                    label="Salary"
+                    suffix="AMD"
+                    inputMode="numeric"
+                    error={errors.salary?.message}
+                />
+                <button type="submit" className="btn btn-primary mt-2 w-full">Add user</button>
             </form>
-        </div>
+        </section>
     )
 }
