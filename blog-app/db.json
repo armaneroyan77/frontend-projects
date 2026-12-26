@@ -1,0 +1,54 @@
+{
+  "posts": [
+    {
+      "id": "p1",
+      "title": "My first post",
+      "content": "Hello! This is my first post."
+    },
+    {
+      "id": "p2",
+      "title": "Learning React",
+      "content": "I learned how routing works."
+    },
+    {
+      "title": "Ho is the most famous humen in the word",
+      "content": "i don`t know answer you",
+      "id": "GfnySpNsDxs"
+    },
+    {
+      "title": "i know everything",
+      "content": "everything",
+      "id": "PCmugVLci4Y"
+    },
+    {
+      "title": "plain",
+      "content": "there are in plain wolf and parrot",
+      "id": "ZmTKbivsjK8"
+    },
+    {
+      "title": "Santa Claus",
+      "content": "Santa Claus is from Armenia",
+      "id": "LyvzH1svOkg"
+    },
+    {
+      "title": "singer Guf song island",
+      "content": "hip hop",
+      "id": "xRBUsI_mIc8"
+    }
+  ],
+  "comments": [
+    {
+      "id": "c1",
+      "postId": "p1",
+      "username": "Ani",
+      "comment": "Great start!"
+    },
+    {
+      "postId": "p1",
+      "username": "Arman",
+      "comment": "HI HITLER",
+      "id": "HPmd1NKoGgs"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
