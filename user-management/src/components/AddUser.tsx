@@ -1,6 +1,7 @@
 import { useForm, type SubmitHandler } from "react-hook-form"
 import type { User } from "../helpers/types"
 import { Http } from "../helpers/api"
+import { salaryRules } from "../helpers/validation"
 import { Field } from "./Field"
 
 type UserForm = Omit<User, 'id'>
@@ -37,12 +38,7 @@ export const AddUser:React.FC<Props> = ({onRefetch}) => {
                     error={errors.surname?.message}
                 />
                 <Field
-                    {...register("salary", {
-                        required: "please fill your salary",
-                        pattern: { value: /^[0-9]+$/, message: "salary must be a number" },
-                        min: { value: 60000, message: "Salary must be at least 60.000 AMD" },
-                        setValueAs: (v) => /^[0-9]+$/.test(v) ? Number(v) : v
-                    })}
+                    {...register("salary", salaryRules)}
                     id="add-salary"
                     label="Salary"
                     suffix="AMD"
